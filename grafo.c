@@ -20,8 +20,11 @@ Grafo *criarGrafo(int V){
     return g;
 }
 
-void addArresta(Grafo *g, int origem, int destino, int peso, int direcionado){
-    if(g==NULL || origem<0 || origem>=g->V || destino<0 || destino >=g->V) return; //verifica se o gráfico é válido
+void adicionarAresta(Grafo *g, int origem, int destino, int peso, int direcionado){
+    if(g==NULL || origem<0 || origem>=g->V || destino<0 || destino >=g->V){
+        printf("Erro ao adicionar aresta: vértice inválido\n");
+        return;
+    } 
 
     No *novo = (No*)malloc(sizeof(No));
     if(novo==NULL) return;
@@ -58,12 +61,14 @@ void addArresta(Grafo *g, int origem, int destino, int peso, int direcionado){
         novo->prox = atual;
     }
 
-    //verifica se é ou ñ direcionado
-    if(direcionado==0){ //não direcionado, terá tmb arresta (destino->origem), além dá q já tem (origem->destino)
-        addArresta(g, destino, origem, peso, 1); //direcionado=1 p ñ ter loop infinito
-        g->A++; //incrementa numero de arrestas do grafo ñ direcionado
+     // Não direcionado: insere também a aresta inversa (destino -> origem).
+    // Essa chamada usa direcionado=1, então é ela que conta a aresta (A++).
+    // Laço (origem == destino) não tem aresta inversa, então é contado aqui.
+    if(direcionado==0 && origem!=destino){
+        adicionarAresta(g, destino, origem, peso, 1);
+    } else {
+        g->A++;
     }
-    if(direcionado==1) g->A++; //incrementa numero de arrestas do grafo direcionado
 }
 
 Grafo *lerGrafo(const char *nomeArq, int direcionado){
