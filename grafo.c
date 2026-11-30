@@ -100,7 +100,7 @@ Grafo *lerGrafo(const char *nomeArq, int direcionado){
             liberarGrafo(g);
             return NULL;
         }
-        addArresta(g, origem, destino, peso, direcionado);//insere a arresta na lista ordenada conforme o grafo, se é ou ñ direcionado
+        adicionarAresta(g, origem, destino, peso, direcionado);//insere a arresta na lista ordenada conforme o grafo, se é ou ñ direcionado
     }
     fclose(arq);
     return g; //devolve o grafo criado e preenchido com os valores do arquivo
