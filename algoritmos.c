@@ -187,7 +187,7 @@ static Grafo *transporGrafo(Grafo *g) {
 
         for (No *p = g->lista[v]; p != NULL; p = p->prox) {
 
-            addArresta(
+            adicionarAresta(
                 transposto,
                 p->destino,
                 v,
@@ -290,9 +290,9 @@ void testarGrafoGrande() {
 
     // Adiciona as arestas
     for (int i = 0; i < V; i++) {
-        addArresta(g, i, (i + 1) % V, 1, 1);
-        addArresta(g, i, (i + 2) % V, 1, 1);
-        addArresta(g, i, (i + 3) % V, 1, 1);
+        adicionarAresta(g, i, (i + 1) % V, 1, 1);
+        adicionarAresta(g, i, (i + 2) % V, 1, 1);
+        adicionarAresta(g, i, (i + 3) % V, 1, 1);
     }
     
     // testar nos algoritmos 
