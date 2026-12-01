@@ -297,7 +297,7 @@ void testarGrafoGrande() {
     
     // testar nos algoritmos 
     
-     testarAlgoritmos(g, "Grafo 5", 1);
+     testarAlgoritmos(g, "GRAFO GRANDE", 1);
      componentesFortementeConexos(g, 1);
 
     fim = clock();
