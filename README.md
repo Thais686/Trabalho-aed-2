@@ -13,7 +13,7 @@
 | `grafo.h` / `grafo.c` | Structs `No` e `Grafo`; criação, inserção ordenada de arestas (`adicionarAresta`), leitura de arquivo, impressão e liberação do grafo |
 | `algoritmos.h` / `algoritmos.c` | Ordenação topológica, detecção de ciclos (direcionado e não direcionado), Kosaraju e teste com grafo grande |
 | `main.c` | Programa principal: lê os grafos de teste e executa os algoritmos |
-| `grafo1.txt` … `grafo4.txt` | Grafos de teste do enunciado |
+| `grafo1.txt` … `grafo7.txt` | Grafos de teste do enunciado |
 
 ## Como compilar
 
