@@ -3,86 +3,87 @@
 #include "algoritmos.h"
 
 static int dfsTopologica(Grafo *g, int v, int estado[], int ordem[], int *pos) {
-    estado[v] = 1;
-    for (No *p = g->lista[v]; p != NULL; p = p->prox) {
+    estado[v] = 1; //marca o vértice como em processamento
+    for (No *p = g->lista[v]; p != NULL; p = p->prox) { //percorre os vértices adjacentes
         int u = p->destino;
 
         // Um vértice ainda em processamento indica um ciclo.
-        if (estado[u] == 1)
+        if (estado[u] == 1)  //se encontrar um vértice em processamento, existe ciclo
             return 0;
-        if (estado[u] == 0) {
+        if (estado[u] == 0) {  //se o vértice ainda não foi visitado
             if (!dfsTopologica(g, u, estado, ordem, pos))
                 return 0;
         }
     }
-    estado[v] = 2;
+    estado[v] = 2;  //marca o vértice como finalizado
 
     // Insere o vértice ao final da ordenação, em ordem inversa de conclusão.
-    ordem[--(*pos)] = v;
+    ordem[--(*pos)] = v;  //insere o vértice na ordenação após finalizar seus adjacentes
     return 1;
 }
 
 int ordenacaoTopologica(Grafo *g, int *ordem) {
     if (g == NULL || ordem == NULL)
         return 0;
-    int *estado = calloc(g->V, sizeof(int));
+    int *estado = calloc(g->V, sizeof(int));  //inicializa todos os vértices como não visitados
     if (estado == NULL)
         return 0;
     int pos = g->V;
-    for (int i = 0; i < g->V; i++) {
+    for (int i = 0; i < g->V; i++) {  //percorre todos os vértices do grafo
         if (estado[i] == 0) {
             if (!dfsTopologica(g, i, estado, ordem, &pos)) {
-                free(estado);
+                free(estado);  //libera a memória antes de retornar
                 return 0;
             }
         }
     }
 
-    free(estado);
+    free(estado);  //libera o vetor de estados
     return 1;
 }
 
 static int dfsCicloDirecionado(Grafo *g, int v, int estado[]) {
-    estado[v] = 1;
-    for (No *p = g->lista[v]; p != NULL; p = p->prox) {
+    estado[v] = 1;  //marca o vértice como em processamento
+    for (No *p = g->lista[v]; p != NULL; p = p->prox) {  //percorre os adjacentes
         int u = p->destino;
 
         // Encontrar um vértice ativo significa que existe um ciclo.
         if (estado[u] == 1)
             return 1;
-        if (estado[u] == 0) {
+        if (estado[u] == 0) {   //continua a busca se o vértice ainda não foi visitado
             if (dfsCicloDirecionado(g, u, estado))
                 return 1;
         }
     }
-    estado[v] = 2;
+    estado[v] = 2; //marca o vértice como finalizado
     return 0;
 }
 
 int temCicloDirecionado(Grafo *g) {
     if (g == NULL)
         return 0;
-    int *estado = calloc(g->V, sizeof(int));
+    int *estado = calloc(g->V, sizeof(int)); //inicializa todos os vértices como não visitados
     if (estado == NULL)
         return 0;
-    for (int i = 0; i < g->V; i++) {
+    for (int i = 0; i < g->V; i++) {  //verifica todos os vértices do grafo
         if (estado[i] == 0) {
             if (dfsCicloDirecionado(g, i, estado)) {
                 free(estado);
-                return 1;
+                return 1;  //retorna 1 se encontrar um ciclo
+
             }
         }
     }
 
     free(estado);
-    return 0;
+    return 0;  //nenhum ciclo encontrado
 }
 
 static int dfsCicloNaoDirecionado(Grafo *g, int v, int pai, int visitado[]) {
-    visitado[v] = 1;
-    for (No *p = g->lista[v]; p != NULL; p = p->prox) {
+    visitado[v] = 1;   //marca o vértice como visitado
+    for (No *p = g->lista[v]; p != NULL; p = p->prox) {  //percorre os adjacentes
         int u = p->destino;
-        if (!visitado[u]) {
+        if (!visitado[u]) {   //se ainda não foi visitado, continua a busca
             if (dfsCicloNaoDirecionado(g, u, v, visitado))
                 return 1;
         }
@@ -98,14 +99,14 @@ static int dfsCicloNaoDirecionado(Grafo *g, int v, int pai, int visitado[]) {
 int temCicloNaoDirecionado(Grafo *g) {
     if (g == NULL)
         return 0;
-    int *visitado = calloc(g->V, sizeof(int));
+    int *visitado = calloc(g->V, sizeof(int));  //inicializa todos os vértices como não visitados
     if (visitado == NULL)
         return 0;
-    for (int i = 0; i < g->V; i++) {
+    for (int i = 0; i < g->V; i++) {  //percorre todos os vértices do grafo
         if (!visitado[i]) {
             if (dfsCicloNaoDirecionado(g, i, -1, visitado)) {
                 free(visitado);
-                return 1;
+                return 1;  //retorna 1 se encontrar um ciclo
             }
         }
     }
